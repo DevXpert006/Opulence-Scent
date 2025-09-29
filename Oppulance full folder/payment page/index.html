@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payment - Perfume Shop</title>
+    <!--
+        How to run:
+        1. Save this code as payment.html
+        2. Open the file in your web browser (double-click it)
+        3. Alternatively, serve with any static server:
+           - Python: python -m http.server
+           - Node.js: npx serve
+           - Or any other static server
+    -->
+    <style>
+        /* CSS Variables */
+        :root {
+            --bg: black;
+            --text: orange;
+            --header: orangered;
+            --muted: #666;
+            --card-bg: #111;
+            --border: #333;
+        }
+
+        /* Global Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            color: var(--header);
+            margin-bottom: 1rem;
+        }
+
+        a {
+            color: var(--text);
+            text-decoration: none;
+        }
+
+        button {
+            background-color: var(--header);
+            color: white;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            cursor: pointer;
+            border-radius: 4px;
+            font-weight: bold;
+            transition: background-color 0.3s;
+        }
+
+        button:hover {
+            background-color: var(--text);
+        }
+
+        input, select {
+            background-color: var(--card-bg);
+            color: var(--text);
+            border: 1px solid var(--border);
+            padding: 0.75rem;
+            border-radius: 4px;
+            width: 100%;
+            margin-bottom: 1rem;
+        }
+
+        /* Header */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.5rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        .back-link {
+            color: var(--text);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        /* Main Content */
+        main {
+            padding: 1.5rem;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .payment-container {
+            background-color: var(--card-bg);
+            padding: 2rem;
+            border-radius: 8px;
+            margin-bottom: 2rem;
+        }
+
+        .order-summary {
+            background-color: rgba(0, 0, 0, 0.3);
+            padding: 1.5rem;
+            border-radius: 4px;
+            margin-bottom: 2rem;
+        }
+
+        .order-summary h3 {
+            margin-bottom: 1rem;
+        }
+
+        .order-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.5rem;
+        }
+
+        .order-total {
+            display: flex;
+            justify-content: space-between;
+            font-weight: bold;
+            font-size: 1.2rem;
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 1px solid var(--border);
+        }
+
+        .payment-form {
+            margin-top: 2rem;
+        }
+
+        .form-row {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .form-group {
+            flex: 1;
+            margin-bottom: 1rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+
+        .error-message {
+            color: var(--header);
+            font-size: 0.9rem;
+            margin-top: 0.5rem;
+        }
+
+        .payment-methods {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .payment-method {
+            flex: 1;
+            padding: 1rem;
+            background-color: rgba(0, 0, 0, 0.3);
+            border-radius: 4px;
+            text-align: center;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .payment-method:hover {
+            background-color: rgba(255, 165, 0, 0.2);
+        }
+
+        .payment-method.selected {
+            background-color: rgba(255, 69, 0, 0.3);
+            border: 1px solid var(--header);
+        }
+
+        .payment-method-icon {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .submit-payment {
+            width: 100%;
+            margin-top: 1rem;
+        }
+
+        /* Processing Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.8);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal.open {
+            display: flex;
+        }
+
+        .modal-content {
+            background-color: var(--card-bg);
+            padding: 2rem;
+            border-radius: 8px;
+            width: 90%;
+            max-width: 500px;
+            text-align: center;
+        }
+
+        .spinner {
+            border: 4px solid var(--border);
+            border-top: 4px solid var(--text);
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 1rem auto;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Success Alert */
+        .success-alert {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background-color: rgba(0, 128, 0, 0.9);
+            color: white;
+            padding: 1rem 1.5rem;
+            border-radius: 4px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+            z-index: 3000;
+            transform: translateX(150%);
+            transition: transform 0.3s ease-out;
+        }
+
+        .success-alert.show {
+            transform: translateX(0);
+        }
+
+        .success-alert h3 {
+            margin-bottom: 0.5rem;
+        }
+
+        .success-alert button {
+            background-color: transparent;
+            border: 1px solid white;
+            margin-top: 0.5rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .form-row {
+                flex-direction: column;
+            }
+            
+            .payment-methods {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="logo">Perfume Shop</div>
+        <a href="index.html" class="back-link">
+            <span>←</span> Back to Shop
+        </a>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+        <h1>Complete Your Payment</h1>
+        
+        <div class="payment-container">
+            <div class="order-summary">
+                <h3>Order Summary</h3>
+                <div class="order-item">
+                    <span>Chanel No. 5</span>
+                    <span>$138.00</span>
+                </div>
+                <div class="order-item">
+                    <span>Santal 33</span>
+                    <span>$192.00</span>
+                </div>
+                <div class="order-item">
+                    <span>Subtotal</span>
+                    <span>$330.00</span>
+                </div>
+                <div class="order-item">
+                    <span>Shipping</span>
+                    <span>$10.00</span>
+                </div>
+                <div class="order-item">
+                    <span>Tax</span>
+                    <span>$26.40</span>
+                </div>
+                <div class="order-total">
+                    <span>Total</span>
+                    <span>$366.40</span>
+                </div>
+            </div>
+            
+            <div class="payment-methods">
+                <div class="payment-method selected" data-method="card">
+                    <div class="payment-method-icon">💳</div>
+                    <div>Credit/Debit Card</div>
+                </div>
+                <div class="payment-method" data-method="paypal">
+                    <div class="payment-method-icon">🅿️</div>
+                    <div>PayPal</div>
+                </div>
+                <div class="payment-method" data-method="bank">
+                    <div class="payment-method-icon">🏦</div>
+                    <div>Bank Transfer</div>
+                </div>
+            </div>
+            
+            <form id="paymentForm">
+                <div class="payment-form">
+                    <div class="form-group">
+                        <label for="fullName">Full Name</label>
+                        <input type="text" id="fullName" required>
+                        <div class="error-message" id="fullNameError"></div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" required>
+                        <div class="error-message" id="emailError"></div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="cardNumber">Card Number</label>
+                        <input type="text" id="cardNumber" placeholder="1234 5678 9012 3456" required>
+                        <div class="error-message" id="cardNumberError"></div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="expiryDate">Expiry Date</label>
+                            <input type="text" id="expiryDate" placeholder="MM/YY" required>
+                            <div class="error-message" id="expiryDateError"></div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="cvv">CVV</label>
+                            <input type="text" id="cvv" placeholder="123" required>
+                            <div class="error-message" id="cvvError"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="billingAddress">Billing Address</label>
+                        <input type="text" id="billingAddress" required>
+                        <div class="error-message" id="billingAddressError"></div>
+                    </div>
+                    
+                    <button type="submit" class="submit-payment">Complete Payment</button>
+                </div>
+            </form>
+        </div>
+    </main>
+
+    <!-- Processing Modal -->
+    <div class="modal" id="processingModal">
+        <div class="modal-content">
+            <h2>Processing Payment</h2>
+            <p>Please wait while we process your payment...</p>
+            <div class="spinner"></div>
+        </div>
+    </div>
+
+    <!-- Success Alert -->
+    <div class="success-alert" id="successAlert">
+        <h3>Payment Successful!</h3>
+        <p>Your order has been confirmed and a notification has been sent to your phone.</p>
+        <button id="closeAlert">Close</button>
+    </div>
+
+    <script>
+        // DOM Elements
+        const paymentForm = document.getElementById('paymentForm');
+        const processingModal = document.getElementById('processingModal');
+        const successAlert = document.getElementById('successAlert');
+        const closeAlert = document.getElementById('closeAlert');
+        const paymentMethods = document.querySelectorAll('.payment-method');
+        
+        // Payment method selection
+        paymentMethods.forEach(method => {
+            method.addEventListener('click', () => {
+                paymentMethods.forEach(m => m.classList.remove('selected'));
+                method.classList.add('selected');
+            });
+        });
+        
+        // Form validation
+        function validateForm() {
+            let isValid = true;
+            
+            // Clear previous errors
+            document.querySelectorAll('.error-message').forEach(el => el.textContent = '');
+            
+            // Validate full name
+            const fullName = document.getElementById('fullName').value.trim();
+            if (!fullName) {
+                document.getElementById('fullNameError').textContent = 'Full name is required';
+                isValid = false;
+            }
+            
+            // Validate email
+            const email = document.getElementById('email').value.trim();
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!email) {
+                document.getElementById('emailError').textContent = 'Email is required';
+                isValid = false;
+            } else if (!emailRegex.test(email)) {
+                document.getElementById('emailError').textContent = 'Please enter a valid email address';
+                isValid = false;
+            }
+            
+            // // Validate card number (simple check)
+            // const cardNumber = document.getElementById('cardNumber').value.replace(/\s/g, '');
+            // if (!cardNumber) {
+            //     document.getElementById('cardNumberError').textContent = 'Card number is required';
+            //     isValid = false;
+            // } else if (!/^\d{13,19}$/.test(cardNumber)) {
+            //     document.getElementById('cardNumberError').textContent = 'Please enter a valid card number';
+            //     isValid = false;
+            // } else if (!luhnCheck(cardNumber)) {
+            //     document.getElementById('cardNumberError').textContent = 'Invalid card number';
+            //     isValid = false;
+            // }
+            
+            // Validate expiry date
+            const expiryDate = document.getElementById('expiryDate').value.trim();
+            if (!expiryDate) {
+                document.getElementById('expiryDateError').textContent = 'Expiry date is required';
+                isValid = false;
+            } else if (!/^\d{2}\/\d{2}$/.test(expiryDate)) {
+                document.getElementById('expiryDateError').textContent = 'Please enter a valid expiry date (MM/YY)';
+                isValid = false;
+            } else {
+                const [month, year] = expiryDate.split('/').map(num => parseInt(num, 10));
+                const currentDate = new Date();
+                const currentYear = currentDate.getFullYear() % 100;
+                const currentMonth = currentDate.getMonth() + 1;
+                
+                if (month < 1 || month > 12) {
+                    document.getElementById('expiryDateError').textContent = 'Invalid month';
+                    isValid = false;
+                } else if (year < currentYear || (year === currentYear && month < currentMonth)) {
+                    document.getElementById('expiryDateError').textContent = 'Card has expired';
+                    isValid = false;
+                }
+            }
+            
+            // Validate CVV
+            const cvv = document.getElementById('cvv').value.trim();
+            if (!cvv) {
+                document.getElementById('cvvError').textContent = 'CVV is required';
+                isValid = false;
+            } else if (!/^\d{3,4}$/.test(cvv)) {
+                document.getElementById('cvvError').textContent = 'Please enter a valid CVV';
+                isValid = false;
+            }
+            
+            // Validate billing address
+            const billingAddress = document.getElementById('billingAddress').value.trim();
+            if (!billingAddress) {
+                document.getElementById('billingAddressError').textContent = 'Billing address is required';
+                isValid = false;
+            }
+            
+            return isValid;
+        }
+        
+        // Luhn algorithm for card number validation
+        function luhnCheck(cardNumber) {
+            let sum = 0;
+            let shouldDouble = false;
+            
+            // Loop through values starting from the rightmost digit
+            for (let i = cardNumber.length - 1; i >= 0; i--) {
+                let digit = parseInt(cardNumber.charAt(i), 10);
+                
+                if (shouldDouble) {
+                    digit *= 2;
+                    if (digit > 9) {
+                        digit -= 9;
+                    }
+                }
+                
+                sum += digit;
+                shouldDouble = !shouldDouble;
+            }
+            
+            return sum % 10 === 0;
+        }
+        
+        // Handle form submission
+        paymentForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            if (!validateForm()) {
+                return;
+            }
+            
+            // Show processing modal
+            processingModal.classList.add('open');
+            
+            // Simulate payment processing
+            setTimeout(() => {
+                // Close processing modal
+                processingModal.classList.remove('open');
+                
+                // Show success alert
+                successAlert.classList.add('show');
+                
+                // Send fake WhatsApp notification
+                sendWhatsAppNotification();
+                
+                // Reset form
+                paymentForm.reset();
+            }, 3000); // Simulate 3 second processing time
+        });
+        
+        // Close success alert
+        closeAlert.addEventListener('click', () => {
+            successAlert.classList.remove('show');
+        });
+        
+        // Send fake WhatsApp notification
+        function sendWhatsAppNotification() {
+            // Get form values
+            const fullName = document.getElementById('fullName').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const total = '$366.40'; // Hardcoded for demo
+            
+            // Format the WhatsApp message
+            const message = `*New Payment Received*\n\n` +
+                           `*Customer:* ${fullName}\n` +
+                           `*Email:* ${email}\n` +
+                           `*Amount:* ${total}\n` +
+                           `*Status:* Payment Successful\n\n` +
+                           `Thank you for your purchase!`;
+            
+            // Encode message for URL
+            const encodedMessage = encodeURIComponent(message);
+            
+            // WhatsApp phone number (without spaces or special characters)
+            const phoneNumber = '2348070618507';
+            
+            // Create WhatsApp URL
+            const whatsappURL = `https://wa.me/${phoneNumber}?text=${encodedMessage}`;
+            
+            // Open WhatsApp in a new tab
+            window.open(whatsappURL, '_blank');
+        }
+    </script>
+</body>
+</html>

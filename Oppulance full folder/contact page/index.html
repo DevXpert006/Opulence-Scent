@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Us - Opulence Scent</title>
+  <link rel="shortcut icon" href="../images/logo.webp"  type="image/x-icon">
+  <style>
+    /* CSS Variables */
+    :root {
+      --bg: black;
+      --text: orange;
+      --header: orangered;
+      --muted: #666;
+      --card-bg: #111;
+      --border: #333;
+      --whatsapp: #25D366;
+    }
+
+    /* Global Styles */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    h1, h2, h3 {
+      color: var(--header);
+      margin-bottom: 1rem;
+    }
+
+    a {
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    button {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      color: white;
+      /* background-color: var(--whatsapp); */
+      background-color: orangered;
+      border: none;
+      padding: 0.75rem 1.5rem;
+      cursor: pointer;
+      border-radius: 4px;
+      font-weight: bold;
+      transition: background-color 0.3s;
+      font-size: 1rem;
+    }
+
+    button:hover {
+      background-color: rgb(255, 0, 0);
+    }
+
+    input, textarea {
+      background-color: var(--card-bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 0.75rem;
+      border-radius: 4px;
+      width: 100%;
+      margin-bottom: 1rem;
+    }
+
+    /* Header */
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.5rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .logo {
+      font-size: 1.5rem;
+      font-weight: bold;
+    }
+
+    nav {
+      display: flex;
+      justify-content: space-between;
+      /* gap: 1.5rem; */
+    }
+
+    nav a {
+      color: var(--text);
+      font-weight: bold;
+      transition: color 0.3s;
+    }
+
+    nav a:hover {
+      color: var(--header);
+    }
+
+    /* Main Content */
+    main {
+      padding: 1.5rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .contact-container {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      margin-top: 2rem;
+    }
+
+    .contact-info, .contact-form {
+        padding: 2rem;
+        background-color: var(--card-bg);
+        border-radius: 8px;
+    }
+
+    .contact-item {
+      margin-bottom: 1.5rem;
+    }
+
+    .contact-item h3 {
+      margin-bottom: 0.5rem;
+    }
+
+    .contact-item p {
+      color: var(--muted);
+    }
+
+    .form-group {
+      margin-bottom: 1.5rem;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 0.5rem;
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 2rem;
+      margin-top: 3rem;
+      border-top: 1px solid var(--border);
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .contact-container {
+        grid-template-columns: 1fr;
+      }
+      
+      nav {
+        flex-direction: column;
+        gap: 0.5rem;
+      }
+    }
+
+
+
+
+    
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: orangered;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        nav ul li a:hover {
+            color: orange;
+        }
+
+        /* Logo */
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+
+        .logo img {
+            height: 40px;
+            margin-right: 10px;
+        }
+
+        .logo span {
+            font-size: 1.2rem;
+            font-weight: bold;
+        }
+
+        /* Hamburger Menu */
+        .menu-toggle {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+        }
+
+        .menu-toggle div {
+            width: 25px;
+            height: 3px;
+            background: orange;
+            margin: 4px 0;
+            transition: 0.4s;
+        }
+
+        /* Responsive */
+        @media (max-width: 868px) {
+
+            .logi {
+                font-size: 13px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            nav ul {
+                display: none;
+                flex-direction: column;
+                background: #111;
+                text-align: center;
+                position: absolute;
+                top: 60px;
+                left: 0;
+                width: 100%;
+                padding: 10px 0;
+            }
+
+            nav ul.show {
+                display: flex;
+            }
+
+            .menu-toggle {
+                display: flex;
+            }
+
+            .cart-icon {
+                margin-right: 100px;
+            }
+
+            .logi {
+                font-size: 14px;
+            }
+        }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+<header>
+        <!-- Logo -->
+        <a href="">
+            <div class="logo">
+                <img src="../images/logo.webp" alt="Logo">
+                <!-- <img src="" alt="Logo"> -->
+                <!-- <span>My Website</span> -->
+                <div class="logi"> Welcome to your Dashboard</div>
+            </div>
+
+            <!-- Navigation -->
+            <nav>
+                <ul id="menu">
+                    <li><a href="../dashboard page/index.html">Home</a></li>
+                    <li><a href="../About page/index.html">About</a></li>
+                    <li><a href="#">Contact</a></li>
+                    <li><a href="../Testimonial page/index.html">Testimonial</a></li>
+                </ul>
+            </nav>
+
+            <!-- 
+            <div class="cart-icon" id="cartIcon">
+                🛒
+                <span class="cart-count" id="cartCount">0</span>
+            </div> -->
+
+            <!-- Hamburger -->
+            <div class="menu-toggle" onclick="document.getElementById('menu').classList.toggle('show')">
+                <div></div>
+                <div></div>
+                <div></div>
+                <!-- <div></div> -->
+            </div>
+    </header>
+
+
+  <!-- Main Content -->
+  <main>
+    <h1>Contact Us</h1>
+    <p>Have questions or feedback? We'd love to hear from you!</p>
+    
+    <div class="contact-container">
+      <!-- Contact Info -->
+      <div class="contact-info">
+        <h2>Get in Touch</h2>
+        
+        <div class="contact-item">
+          <h3>Phone</h3>
+          <p><a href="tel:+2348070618507">+234 807 061 8507</a></p>
+        </div>
+        
+        <div class="contact-item">
+          <h3>Email</h3>
+          <p>devxpert006@gmail.com</p>
+        </div>
+        
+        <div class="contact-item">
+          <h3>Address</h3>
+          <p>927 Luxury Avenue<br>Fashion District<br>Lagos, Nigeria</p>
+        </div>
+        
+        <div class="contact-item">
+          <h3>Business Hours</h3>
+          <p>Monday - Friday: 9am - 6pm<br>Saturday: 10am - 4pm<br>Sunday: Closed</p>
+        </div>
+      </div>
+      
+      <!-- Contact Form -->
+      <div class="contact-form">
+        <h2>Send a Message</h2>
+        
+        <form id="contactForm">
+          <div class="form-group">
+            <label for="name">Your Name</label>
+            <input type="text" id="name" required>
+          </div>
+          
+          <div class="form-group">
+            <label for="email">Email Address</label>
+            <input type="email" id="email" required>
+          </div>
+          
+          <div class="form-group">
+            <label for="subject">Subject</label>
+            <input type="text" id="subject" required>
+          </div>
+          
+          <div class="form-group">
+            <label for="message">Message</label>
+            <textarea id="message" rows="5" required></textarea>
+          </div>
+          
+          <button type="submit">
+            <span>📩 Send on WhatsApp</span>
+          </button>
+        </form>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <p>&copy; 2023 Opulence Scent. All rights reserved.</p>
+  </footer>
+
+  <script>
+    document.getElementById('contactForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+
+      // Collect form values
+      let name = document.getElementById('name').value;
+      let email = document.getElementById('email').value;
+      let subject = document.getElementById('subject').value;
+      let message = document.getElementById('message').value;
+
+      // Your WhatsApp number (no +, no spaces)
+      let phone = "2348070618507";
+
+      // Build WhatsApp message
+      let whatsappMessage = `Hello, my name is ${name}.%0AEmail: ${email}%0ASubject: ${subject}%0AMessage: ${message}`;
+
+      // Redirect to WhatsApp
+      window.open(`https://wa.me/${phone}?text=${whatsappMessage}`, "_blank");
+    });
+  </script>
+</body>
+</html>

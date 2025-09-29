@@ -1,0 +1,825 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Testimonials - Oppulence Perfume</title>
+    <style>
+        /* CSS Variables */
+        :root {
+            --bg: black;
+            --text: orange;
+            --header: orangered;
+            --muted: #666;
+            --card-bg: #111;
+            --border: #333;
+        }
+
+        /* Global Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            color: var(--header);
+            margin-bottom: 1rem;
+        }
+
+        a {
+            color: var(--text);
+            text-decoration: none;
+        }
+
+        button {
+            background-color: var(--header);
+            color: white;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            cursor: pointer;
+            border-radius: 4px;
+            font-weight: bold;
+            transition: background-color 0.3s;
+        }
+
+        button:hover {
+            background-color: var(--text);
+        }
+
+        input, textarea, select {
+            background-color: var(--card-bg);
+            color: var(--text);
+            border: 1px solid var(--border);
+            padding: 0.75rem;
+            border-radius: 4px;
+            width: 100%;
+            margin-bottom: 1rem;
+        }
+
+        /* Header */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.5rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        nav {
+            display: flex;
+            gap: 1.5rem;
+        }
+
+        nav a {
+            color: var(--text);
+            font-weight: bold;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--header);
+        }
+
+        .user-menu {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        /* Main Content */
+        main {
+            padding: 1.5rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .testimonials-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .testimonial-form-section {
+            background-color: var(--card-bg);
+            padding: 2rem;
+            border-radius: 8px;
+        }
+
+        .testimonials-list-section {
+            background-color: var(--card-bg);
+            padding: 2rem;
+            border-radius: 8px;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+
+        .testimonial-card {
+            background-color: rgba(255, 255, 255, 0.05);
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            border-left: 3px solid var(--header);
+        }
+
+        .testimonial-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 1rem;
+        }
+
+        .testimonial-author {
+            font-weight: bold;
+        }
+
+        .testimonial-date {
+            color: var(--muted);
+            font-size: 0.9rem;
+        }
+
+        .testimonial-content {
+            margin-bottom: 1rem;
+        }
+
+        .testimonial-rating {
+            color: var(--header);
+        }
+
+        /* Auth Forms */
+        .auth-container {
+            display: flex;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .auth-form {
+            background-color: var(--card-bg);
+            padding: 1.5rem;
+            border-radius: 8px;
+            flex: 1;
+        }
+
+        .auth-toggle {
+            text-align: center;
+            margin-bottom: 1rem;
+            cursor: pointer;
+            color: var(--header);
+        }
+
+        .auth-toggle:hover {
+            text-decoration: underline;
+        }
+
+        .success-message {
+            background-color: rgba(0, 128, 0, 0.2);
+            color: #4caf50;
+            padding: 1rem;
+            border-radius: 4px;
+            margin-bottom: 1rem;
+            display: none;
+        }
+
+        .error-message {
+            background-color: rgba(255, 0, 0, 0.2);
+            color: #ff6b6b;
+            padding: 1rem;
+            border-radius: 4px;
+            margin-bottom: 1rem;
+            display: none;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 2rem;
+            margin-top: 3rem;
+            border-top: 1px solid var(--border);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .testimonials-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .auth-container {
+                flex-direction: column;
+            }
+            
+            /* nav {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+            
+            header {
+                flex-direction: column;
+                gap: 1rem;
+            } */
+        }
+
+
+
+
+
+
+
+
+        
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: orangered;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        nav ul li a:hover {
+            color: orange;
+        }
+
+        /* Logo */
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+
+        .logo img {
+            height: 40px;
+            margin-right: 10px;
+        }
+
+        .logo span {
+            font-size: 1.2rem;
+            font-weight: bold;
+        }
+
+        /* Hamburger Menu */
+        .menu-toggle {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+        }
+
+        .menu-toggle div {
+            width: 25px;
+            height: 3px;
+            background: orange;
+            margin: 4px 0;
+            transition: 0.4s;
+        }
+
+        /* Responsive */
+        @media (max-width: 868px) {
+
+            .logi {
+                font-size: 13px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            nav ul {
+                display: none;
+                flex-direction: column;
+                background: #111;
+                text-align: center;
+                position: absolute;
+                top: 60px;
+                left: 0;
+                width: 100%;
+                padding: 10px 0;
+            }
+
+            nav ul.show {
+                display: flex;
+            }
+
+            .menu-toggle {
+                display: flex;
+            }
+
+            .cart-icon {
+                margin-right: 100px;
+            }
+
+            .logi {
+                font-size: 14px;
+            }
+        }
+
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <section>
+        <div class="logo" ></div>
+        <nav>
+            <a href="index.html"></a>
+            <a href="about.html"></a>
+            <a href="contact.html"></a>
+            <a href="testimonials.html"></a>
+        </nav>
+        <div class="user-menu">
+            <div id="userInfo" class="user-info" style="display: none;">
+                <span id="username"></span>
+                <button id="logoutBtn"></button>
+            </div>
+            <div id="authButtons">
+                <button style="display: none;" id="showSignupBtn">Sign Up</button>
+                <button style="display: none;" id="showLoginBtn">Login</button>
+            </div>
+        </div>
+    </section>
+
+
+
+
+
+
+
+    <header>
+        <!-- Logo -->
+        <a href="/index.html">
+            <div class="logo">
+                <img src="../images/logo.webp" alt="Logo">
+                <!-- <img src="" alt="Logo"> -->
+                <!-- <span>My Website</span> -->
+                <div class="logi"> Welcome to your Dashboard</div>
+            </div>
+
+            <!-- Navigation -->
+            <nav>
+                <ul id="menu">
+                    <li><a href="../dashboard page/index.html">Home</a></li>
+                    <li><a href="../About page/index.html">About</a></li>
+                    <li><a href="../contact page/index.html">Contact</a></li>
+                    <li><a href="#">Testimonial</a></li>
+                </ul>
+            </nav>
+
+            <!-- 
+            <div class="cart-icon" id="cartIcon">
+                🛒
+                <span class="cart-count" id="cartCount">0</span>
+            </div> -->
+
+            <!-- Hamburger -->
+            <div class="menu-toggle" onclick="document.getElementById('menu').classList.toggle('show')">
+                <div></div>
+                <div></div>
+                <div></div>
+                <!-- <div></div> -->
+            </div>
+    </header>
+
+
+
+
+
+
+
+
+    <!-- Main Content -->
+    <main>
+        <h1>Customer Testimonials</h1>
+        <p>Share your experience with Oppulence Perfume and read what others are saying.</p>
+        
+        <!-- Auth Forms -->
+        <div id="authContainer" class="auth-container" style="display: none;">
+            <div class="auth-form" id="signupForm">
+                <h2>Create Account</h2>
+                <div class="auth-toggle" id="showLoginFromSignup">Already have an account? Login</div>
+                <div class="success-message" id="signupSuccess"></div>
+                <div class="error-message" id="signupError"></div>
+                <form id="registerForm">
+                    <div class="form-group">
+                        <label for="regUsername">Username</label>
+                        <input type="text" id="regUsername" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="regEmail">Email</label>
+                        <input type="email" id="regEmail" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="regPassword">Password</label>
+                        <input type="password" id="regPassword" required>
+                    </div>
+                    <button type="submit">Sign Up</button>
+                </form>
+            </div>
+            
+            <div class="auth-form" id="loginForm">
+                <h2>Login</h2>
+                <div class="auth-toggle" id="showSignupFromLogin">Don't have an account? Sign Up</div>
+                <div class="success-message" id="loginSuccess"></div>
+                <div class="error-message" id="loginError"></div>
+                <form id="loginFormElement">
+                    <div class="form-group">
+                        <label for="loginUsername">Username or Email</label>
+                        <input type="text" id="loginUsername" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="loginPassword">Password</label>
+                        <input type="password" id="loginPassword" required>
+                    </div>
+                    <button type="submit">Login</button>
+                </form>
+            </div>
+        </div>
+        
+        <div class="testimonials-container">
+            <div class="testimonial-form-section">
+                <h2>Share Your Experience</h2>
+                <div class="success-message" id="testimonialSuccess">Thank you for your testimonial!</div>
+                <form id="testimonialForm">
+                    <div class="form-group">
+                        <label for="testimonialName">Your Name</label>
+                        <input type="text" id="testimonialName" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="testimonialEmail">Email</label>
+                        <input type="email" id="testimonialEmail" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="testimonialRating">Rating</label>
+                        <select id="testimonialRating" required>
+                            <option value="5">5 Stars - Excellent</option>
+                            <option value="4">4 Stars - Very Good</option>
+                            <option value="3">3 Stars - Good</option>
+                            <option value="2">2 Stars - Fair</option>
+                            <option value="1">1 Star - Poor</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="testimonialText">Your Testimonial</label>
+                        <textarea id="testimonialText" rows="5" required></textarea>
+                    </div>
+                    <button type="submit">Submit Testimonial</button>
+                </form>
+            </div>
+            
+            <div class="testimonials-list-section">
+                <h2>What Our Customers Say</h2>
+                <div id="testimonialsList">
+                    <!-- Testimonials will be loaded here -->
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2023 Oppulence Perfume. All rights reserved.</p>
+    </footer>
+
+    <script>
+        // DOM Elements
+        const authContainer = document.getElementById('authContainer');
+        const signupForm = document.getElementById('signupForm');
+        const loginForm = document.getElementById('loginForm');
+        const showSignupBtn = document.getElementById('showSignupBtn');
+        const showLoginBtn = document.getElementById('showLoginBtn');
+        const showLoginFromSignup = document.getElementById('showLoginFromSignup');
+        const showSignupFromLogin = document.getElementById('showSignupFromLogin');
+        const registerForm = document.getElementById('registerForm');
+        const loginFormElement = document.getElementById('loginFormElement');
+        const logoutBtn = document.getElementById('logoutBtn');
+        const userInfo = document.getElementById('userInfo');
+        const authButtons = document.getElementById('authButtons');
+        const username = document.getElementById('username');
+        const testimonialForm = document.getElementById('testimonialForm');
+        const testimonialsList = document.getElementById('testimonialsList');
+        const testimonialName = document.getElementById('testimonialName');
+        const testimonialEmail = document.getElementById('testimonialEmail');
+        
+        // Messages
+        const signupSuccess = document.getElementById('signupSuccess');
+        const signupError = document.getElementById('signupError');
+        const loginSuccess = document.getElementById('loginSuccess');
+        const loginError = document.getElementById('loginError');
+        const testimonialSuccess = document.getElementById('testimonialSuccess');
+        
+        // App State
+        let currentUser = null;
+        let testimonials = [];
+        
+        // Initialize app
+        function init() {
+            // Load current user from localStorage
+            const savedUser = localStorage.getItem('currentUser');
+            if (savedUser) {
+                currentUser = JSON.parse(savedUser);
+                updateUIForLoggedInUser();
+            }
+            
+            // Load testimonials from localStorage
+            const savedTestimonials = localStorage.getItem('testimonials');
+            if (savedTestimonials) {
+                testimonials = JSON.parse(savedTestimonials);
+                renderTestimonials();
+            } else {
+                // Add some sample testimonials if none exist
+                testimonials = [
+                    {
+                        id: 1,
+                        name: "Sarah Johnson",
+                        email: "sarah@example.com",
+                        rating: 5,
+                        text: "Oppulence Perfume has the most amazing scents! I bought the floral collection and every single one is divine. The packaging is luxurious and the shipping was fast.",
+                        date: new Date('2023-05-15').toISOString()
+                    },
+                    {
+                        id: 2,
+                        name: "Michael Chen",
+                        email: "michael@example.com",
+                        rating: 4,
+                        text: "I've been searching for a woody fragrance that isn't overpowering, and I found it here. The Terre d'Hermès dupe is incredibly close to the original at a fraction of the price.",
+                        date: new Date('2023-06-02').toISOString()
+                    },
+                    {
+                        id: 3,
+                        name: "Emma Rodriguez",
+                        email: "emma@example.com",
+                        rating: 5,
+                        text: "The customer service is outstanding! I had a question about my order and they responded immediately. The perfumes are high quality and last all day.",
+                        date: new Date('2023-06-20').toISOString()
+                    }
+                ];
+                saveTestimonials();
+                renderTestimonials();
+            }
+            
+            // Event listeners
+            showSignupBtn.addEventListener('click', showSignup);
+            showLoginBtn.addEventListener('click', showLogin);
+            showLoginFromSignup.addEventListener('click', showLogin);
+            showSignupFromLogin.addEventListener('click', showSignup);
+            registerForm.addEventListener('submit', handleRegister);
+            loginFormElement.addEventListener('submit', handleLogin);
+            logoutBtn.addEventListener('click', handleLogout);
+            testimonialForm.addEventListener('submit', handleTestimonialSubmit);
+        }
+        
+        // Auth functions
+        function showSignup() {
+            authContainer.style.display = 'flex';
+            signupForm.style.display = 'block';
+            loginForm.style.display = 'none';
+        }
+        
+        function showLogin() {
+            authContainer.style.display = 'flex';
+            signupForm.style.display = 'none';
+            loginForm.style.display = 'block';
+        }
+        
+        function hideAuthForms() {
+            authContainer.style.display = 'none';
+        }
+        
+        function handleRegister(e) {
+            e.preventDefault();
+            
+            const username = document.getElementById('regUsername').value;
+            const email = document.getElementById('regEmail').value;
+            const password = document.getElementById('regPassword').value;
+            
+            // Get existing users
+            const users = JSON.parse(localStorage.getItem('users') || '[]');
+            
+            // Check if username or email already exists
+            if (users.some(user => user.username === username)) {
+                showError(signupError, 'Username already exists');
+                return;
+            }
+            
+            if (users.some(user => user.email === email)) {
+                showError(signupError, 'Email already registered');
+                return;
+            }
+            
+            // Create new user
+            const newUser = {
+                id: Date.now(),
+                username,
+                email,
+                password // In a real app, this would be hashed
+            };
+            
+            users.push(newUser);
+            localStorage.setItem('users', JSON.stringify(users));
+            
+            // Auto login the new user
+            currentUser = {
+                id: newUser.id,
+                username: newUser.username,
+                email: newUser.email
+            };
+            localStorage.setItem('currentUser', JSON.stringify(currentUser));
+            
+            showSuccess(signupSuccess, 'Account created successfully!');
+            registerForm.reset();
+            
+            // Update UI
+            setTimeout(() => {
+                hideAuthForms();
+                updateUIForLoggedInUser();
+            }, 1500);
+        }
+        
+        function handleLogin(e) {
+            e.preventDefault();
+            
+            const loginUsername = document.getElementById('loginUsername').value;
+            const loginPassword = document.getElementById('loginPassword').value;
+            
+            // Get existing users
+            const users = JSON.parse(localStorage.getItem('users') || '[]');
+            
+            // Find user
+            const user = users.find(u => 
+                (u.username === loginUsername || u.email === loginUsername) && u.password === loginPassword
+            );
+            
+            if (!user) {
+                showError(loginError, 'Invalid username/email or password');
+                return;
+            }
+            
+            // Set current user
+            currentUser = {
+                id: user.id,
+                username: user.username,
+                email: user.email
+            };
+            localStorage.setItem('currentUser', JSON.stringify(currentUser));
+            
+            showSuccess(loginSuccess, 'Login successful!');
+            loginFormElement.reset();
+            
+            // Update UI
+            setTimeout(() => {
+                hideAuthForms();
+                updateUIForLoggedInUser();
+            }, 1500);
+        }
+        
+        function handleLogout() {
+            currentUser = null;
+            localStorage.removeItem('currentUser');
+            updateUIForLoggedOutUser();
+        }
+        
+        function updateUIForLoggedInUser() {
+            userInfo.style.display = 'flex';
+            authButtons.style.display = 'none';
+            username.textContent = currentUser.username;
+            
+            // Pre-fill testimonial form
+            testimonialName.value = currentUser.username;
+            testimonialEmail.value = currentUser.email;
+        }
+        
+        function updateUIForLoggedOutUser() {
+            userInfo.style.display = 'none';
+            authButtons.style.display = 'flex';
+            
+            // Clear testimonial form
+            testimonialName.value = '';
+            testimonialEmail.value = '';
+        }
+        
+        // Testimonial functions
+        function handleTestimonialSubmit(e) {
+            e.preventDefault();
+            
+            const name = testimonialName.value;
+            const email = testimonialEmail.value;
+            const rating = parseInt(document.getElementById('testimonialRating').value);
+            const text = document.getElementById('testimonialText').value;
+            
+            // Create new testimonial
+            const newTestimonial = {
+                id: Date.now(),
+                name,
+                email,
+                rating,
+                text,
+                date: new Date().toISOString()
+            };
+            
+            testimonials.unshift(newTestimonial); // Add to beginning of array
+            saveTestimonials();
+            renderTestimonials();
+            
+            // Show success message
+            testimonialSuccess.style.display = 'block';
+            testimonialForm.reset();
+            
+            // If user is logged in, re-fill the form
+            if (currentUser) {
+                testimonialName.value = currentUser.username;
+                testimonialEmail.value = currentUser.email;
+            }
+            
+            // Hide success message after 3 seconds
+            setTimeout(() => {
+                testimonialSuccess.style.display = 'none';
+            }, 3000);
+        }
+        
+        function renderTestimonials() {
+            testimonialsList.innerHTML = '';
+            
+            if (testimonials.length === 0) {
+                testimonialsList.innerHTML = '<p>No testimonials yet. Be the first to share your experience!</p>';
+                return;
+            }
+            
+            testimonials.forEach(testimonial => {
+                const testimonialCard = document.createElement('div');
+                testimonialCard.className = 'testimonial-card';
+                
+                // Format date
+                const date = new Date(testimonial.date);
+                const formattedDate = date.toLocaleDateString('en-US', {
+                    year: 'numeric',
+                    month: 'short',
+                    day: 'numeric'
+                });
+                
+                // Generate star rating
+                let stars = '';
+                for (let i = 1; i <= 5; i++) {
+                    if (i <= testimonial.rating) {
+                        stars += '★';
+                    } else {
+                        stars += '☆';
+                    }
+                }
+                
+                testimonialCard.innerHTML = `
+                    <div class="testimonial-header">
+                        <div class="testimonial-author">${testimonial.name}</div>
+                        <div class="testimonial-date">${formattedDate}</div>
+                    </div>
+                    <div class="testimonial-content">${testimonial.text}</div>
+                    <div class="testimonial-rating">${stars}</div>
+                `;
+                
+                testimonialsList.appendChild(testimonialCard);
+            });
+        }
+        
+        function saveTestimonials() {
+            localStorage.setItem('testimonials', JSON.stringify(testimonials));
+        }
+        
+        // Utility functions
+        function showSuccess(element, message) {
+            element.textContent = message;
+            element.style.display = 'block';
+        }
+        
+        function showError(element, message) {
+            element.textContent = message;
+            element.style.display = 'block';
+        }
+        
+        // Initialize app when DOM is loaded
+        document.addEventListener('DOMContentLoaded', init);
+    </script>
+</body>
+</html>

@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Opulence Scent | Luxury Fragrances</title>
+    <link rel="shortcut icon" href="../images/logo.webp"  type="image/x-icon">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: orangered;
+            --secondary: #ff8c00;
+            --light: #121212;
+            --dark: #f5f5f5;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Playfair Display', serif;
+        }
+
+        body {
+            background-color: #000;
+            color: var(--primary);
+            overflow-x: hidden;
+        }
+
+        .container {
+            display: flex;
+            min-height: 100vh;
+            background-color: #000;
+        }
+
+        /* Product Showcase Section */
+        .product-showcase {
+            flex: 1;
+            background: linear-gradient(135deg, rgba(0,0,0,0.9) 0%, rgba(0,0,0,0.7) 100%), 
+            url('../images/pe1\ \(30\).jpeg') center/cover no-repeat;
+            color: var(--primary);
+            padding: 3rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            border-right: 1px solid rgba(255,69,0,0.2);
+        }
+        .logo {
+            margin-top: -9rem;
+            margin-left: 1rem;
+            text-shadow: 0 0 10px rgba(255,69,0,0.5);
+            height: 300px;
+        }
+
+        .product-info {
+            max-width: 500px;
+            z-index: 2;
+            /* margin-top: -100px; */
+        }
+
+        .product-info h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+            text-shadow: 0 0 15px rgba(255,69,0,0.3);
+        }
+
+        .product-info p {
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+            line-height: 1.6;
+            color: var(--secondary);
+        }
+
+        .product-image {
+            position: absolute;
+            right: -50px;
+            bottom: -50px;
+            width: 400px;
+            height: 600px;
+            /* background: url('https://images.unsplash.com/photo-1592945403244-b3fbafd7f539?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=880&q=80') center/cover no-repeat; */
+            background: linear-gradient(135deg, rgba(0,0,0,0.9) 0%, rgba(0,0,0,0.7) 100%), 
+            url('../images/pe1\ \(30\).jpeg') center/cover no-repeat;
+            transform: rotate(15deg);
+            box-shadow: 0 0 30px rgba(255,69,0,0.3);
+            border-radius: 10px;
+            border: 1px solid rgba(255,69,0,0.3);
+        }
+
+        /* Signup Form Section */
+        .signup-section {
+            flex: 1;
+            padding: 4rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            background-color: #000;
+        }
+
+        .form-container {
+            max-width: 500px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        .form-header {
+            margin-bottom: 2.5rem;
+            text-align: center;
+        }
+
+        .form-header h2 {
+            font-size: 2.2rem;
+            margin-bottom: 0.5rem;
+            color: var(--primary);
+            text-shadow: 0 0 10px rgba(255,69,0,0.3);
+        }
+
+        .form-header p {
+            color: var(--secondary);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+            position: relative;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: var(--primary);
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 1rem;
+            border: 1px solid #333;
+            border-radius: 4px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            background-color: #121212;
+            color: white;
+        }
+
+        .form-control:focus {
+            border-color: var(--primary);
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(255,69,0,0.2);
+        }
+
+        .password-toggle {
+            position: absolute;
+            right: 10px;
+            top: 40px;
+            cursor: pointer;
+            color: var(--secondary);
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 1rem 2rem;
+            background-color: var(--primary);
+            color: #000;
+            border: none;
+            border-radius: 4px;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 100%;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            box-shadow: 0 0 15px rgba(255,69,0,0.3);
+        }
+
+        .btn:hover {
+            background-color: #ff4500;
+            box-shadow: 0 0 20px rgba(255,69,0,0.5);
+            transform: translateY(-2px);
+        }
+
+        .form-footer {
+            margin-top: 2rem;
+            text-align: center;
+        }
+
+        .form-footer a {
+            color: var(--secondary);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .form-footer a:hover {
+            color: var(--primary);
+            text-decoration: underline;
+        }
+
+        /* Success Animation */
+        .success-container {
+            display: none;
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .success-container i {
+            font-size: 5rem;
+            color: var(--primary);
+            margin-bottom: 2rem;
+            text-shadow: 0 0 15px rgba(255,69,0,0.5);
+        }
+
+        .success-container h3 {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            color: var(--primary);
+            text-shadow: 0 0 10px rgba(255,69,0,0.3);
+        }
+
+        .success-container p {
+            font-size: 1.1rem;
+            color: var(--secondary);
+            margin-bottom: 2rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .container {
+                flex-direction: column;
+            }
+            .logo{
+                margin-top: -1rem;
+                margin-left: 1rem;
+            
+            }
+
+            .product-showcase {
+                /* background-color: green
+                ; */
+                padding: 2rem;
+                text-align: center;
+                border-right: none;
+                border-bottom: 1px solid rgba(255,69,0,0.2);
+            }
+
+            .product-info {
+                max-width: 100%;
+            }
+
+            .product-image {
+                position: relative;
+                right: auto;
+                bottom: auto;
+                margin: 2rem auto;
+                transform: rotate(0);
+                width: 300px;
+                height: 450px;
+            }
+
+            .signup-section {
+                padding: 2rem;
+            }
+        }
+
+
+
+
+
+
+
+            .logo-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 2rem;
+            /* background-color: #000; */
+        }
+        
+        .luxury-logo {
+            position: relative;
+            font-family: 'Playfair Display', serif;
+            font-size: 3.5rem;
+            font-weight: 700;
+            color: transparent;
+            background: linear-gradient(135deg, #ff4500 0%, #ff8c00 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            text-shadow: 0 0 15px rgba(255, 69, 0, 0.3);
+            letter-spacing: 3px;
+        }
+        
+        .luxury-logo::after {
+            content: "";
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, #ff4500, #ff8c00, #ff4500);
+            box-shadow: 0 0 10px rgba(255, 69, 0, 0.5);
+        }
+        
+        .tagline {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.9rem;
+            letter-spacing: 5px;
+            color: #ff8c00;
+            text-align: center;
+            margin-top: 15px;
+            text-transform: uppercase;
+        }
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- Product Showcase -->
+        <div class="product-showcase">
+            <div class="logo">
+                    
+                    <div class="logo-container">
+        <div>
+            <!-- <a href="../index.html"><div class="logo">OPULENCE SCENT</div></a><br><br> -->
+            <a href="/index.html"><img class="logo" src="../images/logo.webp" alt=""></a><br><br>
+        </div>
+    </div>
+
+            </div>
+            <div class="product-info">
+                <h1>Discover the Essence of Luxury</h1>
+                <p>Our exclusive fragrances are crafted with the finest ingredients to evoke emotion and create lasting memories. Experience the signature scent that defines elegance.</p>
+            </div>
+            <div class="product-image"></div>
+        </div>
+
+        <!-- Signup Form -->
+        <div class="signup-section">
+            <div class="form-container" id="formContainer">
+                <div class="form-header">
+                    <h2>Create Your Account</h2>
+                    <p>Join our world of luxury fragrances</p>
+                </div>
+
+                <form id="signupForm">
+                    <div class="form-group">
+                        <label for="fullname">Full Name</label>
+                        <input type="text" id="fullname" class="form-control" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" class="form-control" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="password">Password</label>
+                        <input type="password" id="password" class="form-control" required>
+                        <i class="fas fa-eye password-toggle" id="togglePassword"></i>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="birthdate">Date of Birth</label>
+                        <input type="date" id="birthdate" class="form-control" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="gender">Gender</label>
+                        <select id="gender" class="form-control" required>
+                            <option value="">Select Gender</option>
+                            <option value="male">Male</option>
+                            <option value="female">Female</option>
+                            <option value="other">Other</option>
+                            <option value="prefer-not-to-say">Prefer not to say</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="fragrance">Favorite Fragrance Type</label>
+                        <select id="fragrance" class="form-control" required>
+                            <option value="">Select Preference</option>
+                            <option value="floral">Floral</option>
+                            <option value="woody">Woody</option>
+                            <option value="fresh">Fresh</option>
+                            <option value="oriental">Oriental</option>
+                            <option value="citrus">Citrus</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <input type="checkbox" id="newsletter" checked>
+                        <label for="newsletter" style="display: inline; margin-left: 8px;">Subscribe to our newsletter</label>
+                    </div>
+
+                    <button type="submit" class="btn">Create Account</button>
+                </form>
+
+                <div class="form-footer">
+                    <!-- <p>Already have an account? <a href="../sign in page/index.html" id="loginLink">Sign in</a></p> -->
+                    <p>Already have an account? <a href="../sign in page/index.html">Sign in</a></p>
+                    <!-- <p>Already have an account? <a href="../index.html" id="loginLink">Sign in</a></p> -->
+                </div>
+            </div>
+
+            <!-- Success Message -->
+            <div class="success-container" href id="successContainer">
+                <i class="fas fa-check-circle"></i>
+                <h3>Welcome to Opulence Scent</h3>
+                <p>Your account has been successfully created. You'll be redirected shortly.</p>
+                <div class="user-profile" id="userProfile"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- GSAP Library -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.11.4/gsap.min.js"></script>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Initial animations
+            gsap.from('.product-showcase', {
+                duration: 1,
+                x: -100,
+                opacity: 0,
+                ease: 'power3.out'
+            });
+
+            gsap.from('.product-info h1', {
+                duration: 1,
+                y: 50,
+                opacity: 0,
+                delay: 0.5,
+                ease: 'power3.out'
+            });
+
+            gsap.from('.product-info p', {
+                duration: 1,
+                y: 50,
+                opacity: 0,
+                delay: 0.7,
+                ease: 'power3.out'
+            });
+
+            gsap.from('.product-image', {
+                duration: 1.5,
+                scale: 0.5,
+                opacity: 0,
+                rotation: -15,
+                delay: 1,
+                ease: 'elastic.out(1, 0.5)'
+            });
+
+            gsap.from('.form-header', {
+                duration: 1,
+                y: -50,
+                opacity: 0,
+                delay: 0.3,
+                ease: 'power3.out'
+            });
+
+            gsap.from('.form-group', {
+                duration: 0.8,
+                y: 30,
+                opacity: 0,
+                stagger: 0.1,
+                delay: 0.5,
+                ease: 'power3.out'
+            });
+
+            // Password toggle
+            const togglePassword = document.getElementById('togglePassword');
+            const password = document.getElementById('password');
+
+            togglePassword.addEventListener('click', function() {
+                const type = password.getAttribute('type') === 'password' ? 'text' : 'password';
+                password.setAttribute('type', type);
+                this.classList.toggle('fa-eye-slash');
+            });
+
+            // Form submission
+            const signupForm = document.getElementById('signupForm');
+            const formContainer = document.getElementById('formContainer');
+            const successContainer = document.getElementById('successContainer');
+            const userProfile = document.getElementById('userProfile');
+
+            signupForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+
+                // Get form values
+                const user = {
+                    fullname: document.getElementById('fullname').value,
+                    email: document.getElementById('email').value,
+                    password: document.getElementById('password').value,
+                    birthdate: document.getElementById('birthdate').value,
+                    gender: document.getElementById('gender').value,
+                    fragrance: document.getElementById('fragrance').value,
+                    newsletter: document.getElementById('newsletter').checked
+                };
+
+                // Save to localStorage
+                localStorage.setItem('opulenceUser', JSON.stringify(user));
+
+                // Show success message
+                formContainer.style.display = 'none';
+                successContainer.style.display = 'block';
+
+                // Display user profile
+                userProfile.innerHTML = `
+                    <p><strong>Name:</strong> ${user.fullname}</p>
+                    <p><strong>Email:</strong> ${user.email}</p>
+                    <p><strong>Preferred Fragrance:</strong> ${user.fragrance}</p>
+                `;
+
+                // Success animations
+                gsap.from('#successContainer i', {
+                    duration: 1,
+                    scale: 0,
+                    opacity: 0,
+                    ease: 'elastic.out(1, 0.5)'
+                });
+
+                gsap.from('#successContainer h3', {
+                    duration: 0.8,
+                    y: 30,
+                    opacity: 0,
+                    delay: 0.3,
+                    ease: 'power3.out'
+                });
+
+                gsap.from('#successContainer p', {
+                    duration: 0.8,
+                    y: 30,
+                    opacity: 0,
+                    delay: 0.5,
+                    ease: 'power3.out'
+                });
+
+                gsap.from('#userProfile', {
+                    duration: 0.8,
+                    y: 30,
+                    opacity: 0,
+                    delay: 0.7,
+                    ease: 'power3.out'
+                });
+
+                // Redirect after delay
+                setTimeout(() => {
+                    window.location.href = '../dashboard page/index.html'; // Change to your actual dashboard page
+                }, 3000);
+            });
+
+            // Login link
+            document.getElementById('loginLink').addEventListener('click', function(e) {
+                e.preventDefault();
+                const savedUser = localStorage.getItem('opulenceUser');
+                
+                if (savedUser) {
+                    const user = JSON.parse(savedUser);
+                    alert(`Welcome back, ${user.fullname}! Redirecting to login...`);
+                } else {
+                    alert('No account found. Please sign up.');
+                }
+            });
+        });
+    </script>
+</body>
+</html>

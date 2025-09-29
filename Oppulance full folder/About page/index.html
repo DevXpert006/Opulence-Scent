@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us - Opulence Scent</title>
+    <link rel="shortcut icon" href="../images/logo.webp"  type="image/x-icon">
+    <!--
+        How to run:
+        1. Save this code as about.html
+        2. Open the file in your web browser (double-click it)
+        3. Alternatively, serve with any static server:
+           - Python: python -m http.server
+           - Node.js: npx serve
+           - Or any other static server
+    -->
+    <style>
+        /* CSS Variables */
+        :root {
+            --bg: black;
+            --text: orange;
+            --header: orangered;
+            --muted: #666;
+            --card-bg: #111;
+            --border: #333;
+        }
+
+        /* Global Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            color: var(--header);
+            margin-bottom: 1rem;
+        }
+
+        a {
+            color: var(--text);
+            text-decoration: none;
+        }
+
+        button {
+            background-color: var(--header);
+            color: white;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            cursor: pointer;
+            border-radius: 4px;
+            font-weight: bold;
+            transition: background-color 0.3s;
+        }
+
+        button:hover {
+            background-color: var(--text);
+        }
+
+        /* Header */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.5rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        .back-link {
+            color: var(--text);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        /* Main Content */
+        main {
+            padding: 1.5rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .about-container {
+            display: flex;
+            gap: 3rem;
+            align-items: center;
+            margin-bottom: 3rem;
+        }
+
+        .about-image {
+            flex: 1;
+            max-width: 500px;
+        }
+
+        .about-image img {
+            width: 100%;
+            height: auto;
+            border-radius: 8px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .about-content {
+            flex: 1;
+        }
+
+        .about-content h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .about-content p {
+            margin-bottom: 1.5rem;
+            color: var(--muted);
+        }
+
+        .about-content .highlight {
+            color: var(--text);
+            font-weight: bold;
+        }
+
+        .values-section {
+            margin-top: 3rem;
+        }
+
+        .values-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .value-card {
+            background-color: var(--card-bg);
+            padding: 2rem;
+            border-radius: 8px;
+            text-align: center;
+            transition: transform 0.3s;
+        }
+
+        .value-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .value-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .value-card h3 {
+            margin-bottom: 1rem;
+        }
+
+        .team-section {
+            margin-top: 4rem;
+        }
+
+        .team-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .team-member {
+            background-color: var(--card-bg);
+            padding: 1.5rem;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .team-member img {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: fill;
+            margin-bottom: 1rem;
+        }
+
+        .team-member h3 {
+            margin-bottom: 0.5rem;
+        }
+
+        .team-member p {
+            color: var(--muted);
+            margin-bottom: 0.5rem;
+        }
+
+        .cta-section {
+            margin-top: 4rem;
+            background-color: var(--card-bg);
+            padding: 3rem;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .cta-section h2 {
+            margin-bottom: 1rem;
+        }
+
+        .cta-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 992px) {
+            .about-container {
+                flex-direction: column;
+                gap: 2rem;
+            }
+            
+            .about-image {
+                max-width: 100%;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .cta-buttons {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="logo">Opulence Scent</div>
+        <a href="../dashboard page/index.html" class="back-link">
+            <span>←</span> Back to Shop
+        </a>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+        <div class="about-container">
+            <div class="about-image">
+                <img src="../images/devxpert brand.png" alt="Perfume Shop">
+            </div>
+            <div class="about-content">
+                <h1>About Opulence Scent</h1>
+                <p>Welcome to <span class="highlight">Opulence Scent</span>, your premier destination for luxury fragrances and exquisite scents. Since our establishment in 2024, we've been dedicated to bringing you the finest collection of perfumes from around the world.</p>
+                <p>Our passion for fragrances began with a simple belief: that the right scent has the power to transform your day, boost your confidence, and leave a lasting impression. We carefully curate our collection to ensure that every bottle on our shelves meets our high standards of quality, uniqueness, and craftsmanship.</p>
+                <p>At Opulence Scent, we believe that fragrance is a personal journey. That's why our knowledgeable staff is always ready to help you discover scents that resonate with your personality and style. Whether you're looking for a signature fragrance, a special gift, or simply want to explore new olfactory experiences, we're here to guide you.</p>
+                <p>Thank you for choosing Opulence Scent. We look forward to being part of your fragrance journey.</p>
+            </div>
+        </div>
+
+        <section class="values-section">
+            <h2>Our Values</h2>
+            <div class="values-container">
+                <div class="value-card">
+                    <div class="value-icon">🌟</div>
+                    <h3>Quality</h3>
+                    <p>We source only the finest ingredients and work with renowned perfumers to ensure exceptional quality in every bottle.</p>
+                </div>
+                <div class="value-card">
+                    <div class="value-icon">🌿</div>
+                    <h3>Sustainability</h3>
+                    <p>We're committed to environmentally responsible practices, from sourcing to packaging, to minimize our ecological footprint.</p>
+                </div>
+                <div class="value-card">
+                    <div class="value-icon">🤝</div>
+                    <h3>Customer Experience</h3>
+                    <p>Your satisfaction is our priority. We strive to provide personalized service and create memorable shopping experiences.</p>
+                </div>
+                <div class="value-card">
+                    <div class="value-icon">🔍</div>
+                    <h3>Curation</h3>
+                    <p>Our expert team carefully selects each fragrance in our collection, ensuring diversity, uniqueness, and excellence.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="team-section">
+            <h2>Meet Our Team</h2>
+            <div class="team-container">
+                <div class="team-member">
+                    <img src="../images/devxpert brand.png"  alt="Founder">
+                    <h3>DevXpert</h3>
+                    <p>Founder & CEO</p>
+                    <p>Perfume enthusiast with over 1 years of experience in the fragrance industry.</p>
+                </div>
+                <div class="team-member">
+                    <img src="../images/manager.png" alt="Perfumer">
+                    <h3>Olatunji Ibrahim</h3>
+                    <p>Master Perfumer</p>
+                    <p>Internationally renowned perfumer with a passion for creating unique scent profiles.</p>
+                </div>
+                <div class="team-member">
+                    <img src="../images/female staff 1.png" alt="Store Manager">
+                    <h3>Ismail Sarah</h3>
+                    <p>Store Manager</p>
+                    <p>Dedicated to providing exceptional customer service and creating a welcoming shopping environment.</p>
+                </div>
+                <div class="team-member">
+                    <img src="../images/female staff 2.png" alt="Buyer">
+                    <h3>Ismail Fareedah</h3>
+                    <p>Store keeper</p>
+                    <p>Expert in sourcing rare and exclusive fragrances from around the globe.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="cta-section">
+            <h2>Visit Our Store</h2>
+            <p>Experience the world of luxury fragrances in person. Our knowledgeable staff is ready to help you find your perfect scent.</p>
+            <div class="cta-buttons">
+                <a href="../dashboard page/index.html">
+                    <button>Shop Now</button>
+                </a>
+                <a href="../contact page/index.html">
+                    <button>Contact Us</button>
+                </a>
+            </div>
+        </section>
+    </main>
+</body>
+</html>
